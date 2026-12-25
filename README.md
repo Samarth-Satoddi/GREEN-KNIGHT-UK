@@ -1,118 +1,64 @@
-# GREEN KNIGHTS OF TECH & AI
+# Green Knights of Tech & AI
 
-> **Building Intelligent Technology for Tomorrow**  
-> Official corporate website for Green Knights of Tech & AI — built with Next.js 16 (Turbopack), React 19, TypeScript, Tailwind CSS, and Framer Motion.
+The company website and enquiry platform for Green Knights of Tech & AI, an enterprise technology consultancy. [Visit greenknights.tech](https://greenknights.tech/).
 
----
+## What’s included
 
-## 🛡️ About Green Knights of Tech & AI
+- Service and technology pages covering AI, software development, cloud, cybersecurity, digital transformation, ERP, IT consulting, and data analytics.
+- An interactive Round Table that lets visitors explore the eight service areas.
+- A Green Knight AI assistant that answers questions about services and guides visitors through a project enquiry. It can use Gemini, OpenAI, or Groq, with a built-in knowledge base as a fallback.
+- Contact forms and a protected admin portal for reviewing enquiries, updating their status, and viewing audit history. Supabase provides authentication and storage, and Resend sends optional email notifications.
 
-Green Knights of Tech & AI is an enterprise digital transformation, AI engineering, and IT consulting agency. Operating like a modern Round Table, Green Knights provides end-to-end strategy, sovereign AI architecture, cloud infrastructure, cybersecurity, and full-stack software development.
+The site uses Next.js 16 (App Router and Turbopack), React 19, TypeScript, Tailwind CSS 4, and Framer Motion.
 
-### Enterprise Pillars & Core Services
-1. **AI Solutions**: Generative AI, LLM integration, machine learning, predictive analytics & decision automation.
-2. **Software Development**: High-performance full-stack web and mobile applications using React, Next.js, Python, and Node.js.
-3. **Cloud Solutions**: Multi-cloud migration, DevOps GitOps CI/CD pipelines, and cloud-native architecture (AWS, Azure, GCP).
-4. **Cybersecurity**: Zero-trust architecture, security assessments, vulnerability management & ISO/SOC 2 compliance.
-5. **Digital Transformation**: Enterprise legacy modernization, process automation, and digital reinvention.
-6. **ERP Solutions**: Implementation, customization, and integration of enterprise operational systems.
-7. **IT Consulting**: Strategic technology advisory from experienced CTO-level advisors.
-8. **Data Analytics**: Data engineering, real-time telemetry pipelines, and business intelligence dashboards.
+## Run locally
 
----
-
-## ⚡ Tech Stack & Architecture
-
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
-- **UI & Logic**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) & Vanilla CSS custom design tokens
-- **Animations**: [Framer Motion](https://www.framer-motion.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Interactive Experience**: Interactive Green Round Table 3D-styled service orbit experience
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18.x or higher
-- npm 9.x or higher
-
-### Installation
+Use Node.js 24 or newer and npm.
 
 ```bash
-# Clone the repository
-git clone https://github.com/samarth092006/GREEN-KNIGHT.git
-
-# Navigate to project folder
-cd GREEN-KNIGHT
-
-# Install dependencies
-npm install
-```
-
-### Development Server
-
-Run the development server locally:
-
-```bash
+git clone https://github.com/Samarth-Satoddi/GREEN-KNIGHT-UK.git
+cd GREEN-KNIGHT-UK
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+Open [http://localhost:3000](http://localhost:3000). You can browse the public pages and try the chatbot’s built-in knowledge base without API credentials.
 
-### Building for Production
+## Configure integrations
 
-To create an optimized production build:
+Copy [`.env.example`](.env.example) to `.env.local` in the repository root. Use `cp .env.example .env.local` in Bash or `Copy-Item .env.example .env.local` in PowerShell. Keep server credentials in `.env.local` or in your hosting provider’s environment settings.
 
-```bash
-npm run build
-```
+| Feature | Variables |
+| --- | --- |
+| Enquiry storage and admin sign-in | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`), and `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`) |
+| External chatbot providers | `GEMINI_API_KEY` (or `GOOGLE_AI_API_KEY`), `OPENAI_API_KEY`, or `GROQ_API_KEY`. Use the corresponding `GEMINI_MODEL`, `OPENAI_MODEL`, or `GROQ_MODEL` to override the default model. |
+| Enquiry email notifications | `RESEND_API_KEY` enables email delivery. `CONTACT_NOTIFICATION_EMAIL` sets the recipient, and `NEXT_PUBLIC_SITE_URL` sets the base URL for links in the email. |
 
-To start the production server:
+### Set up Supabase and the admin portal
 
-```bash
-npm run start
-```
+1. For a new Supabase project, run [`supabase/schema.sql`](supabase/schema.sql) in its SQL Editor. If you’re upgrading an existing database that lacks the chatbot lead columns, run [`20260918_chatbot_leads.sql`](supabase/migrations/20260918_chatbot_leads.sql).
+2. In Supabase Authentication, create an email/password user. Add that user’s ID and email to `public.admin_users` using the example at the end of the schema file.
+3. Restart the development server after setting the environment variables. Open [`/admin/login`](http://localhost:3000/admin/login) to sign in and [`/api/health`](http://localhost:3000/api/health) to check database connectivity.
 
-### Linting & Type Checks
+## Build and deploy
 
 ```bash
 npm run lint
+npm run build
+npm run start
 ```
 
----
+Deploy to a Next.js host with server runtime support for the contact, chat, and admin routes. Set the integration variables in the hosting environment before building, and set `NEXT_PUBLIC_SITE_URL` to the deployed URL if you enable email notifications.
 
-## 📁 Repository Structure
+## Project structure
 
-```
-website/
-├── public/                     # Public assets (brand vectors, knight artwork, icons)
-│   └── images/
-│       └── brand/             # Official Green Knights logos and knight artwork
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── services/          # Services landing and dynamic [slug] pages
-│   │   ├── technologies/      # Technologies dynamic [slug] pages
-│   │   ├── globals.css        # Theme variables, typography tokens & glassmorphism
-│   │   ├── layout.tsx         # Root layout with metadata and fonts
-│   │   └── page.tsx           # Main homepage
-│   ├── components/            # Reusable UI components & section wrappers
-│   │   ├── roundtable/        # Interactive Round Table experience
-│   │   ├── service/           # Service detail subcomponents & contact forms
-│   │   ├── Hero.tsx           # Homepage hero section
-│   │   ├── Navbar.tsx         # Global navigation header
-│   │   ├── Footer.tsx         # Global footer
-│   │   ├── About.tsx          # About section with knight artwork & pillars
-│   │   └── Services.tsx       # 8 enterprise service pillars grid
-│   ├── data/                  # Service, technology & SEO metadata data sources
-│   └── lib/                   # Icon mappings and utility helpers
-├── package.json
-└── README.md
-```
+| Path | What lives there |
+| --- | --- |
+| [`src/app/`](src/app) | Public pages, admin views, and API route handlers |
+| [`src/components/`](src/components) | Shared UI, Round Table, chatbot, and enquiry components |
+| [`src/data/`](src/data) | Service and technology page content |
+| [`src/lib/`](src/lib) | Supabase clients, chatbot knowledge and provider logic, and email delivery |
+| [`public/`](public) | Brand artwork, logos, and other static assets |
+| [`supabase/`](supabase) | Database schema and migrations |
 
----
-
-## 📄 License & Copyright
-
-© 2026 **Green Knights of Tech & AI**. All rights reserved.
+© 2026 Green Knights of Tech & AI. All rights reserved.
