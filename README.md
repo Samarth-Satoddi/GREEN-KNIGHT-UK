@@ -1,6 +1,8 @@
 # Green Knights of Tech & AI
 
-The company website and enquiry platform for Green Knights of Tech & AI, an enterprise technology consultancy. [Visit greenknights.tech](https://greenknights.tech/).
+The company website and enquiry platform for Green Knights of Tech & AI, an enterprise technology consultancy.
+
+[Main website](https://greenknights.tech/) | [Vercel deployment](https://green-knight-hqtb.vercel.app/)
 
 ## What’s included
 
